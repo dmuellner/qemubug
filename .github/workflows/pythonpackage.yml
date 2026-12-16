@@ -24,6 +24,7 @@ jobs:
           platforms: arm64
       - name: Run test on aarch64 under QEMU
         run: |
+          echo "Host system:"
           uname -a
           uname -m
           docker run --rm --platform linux/arm64 \
@@ -32,6 +33,7 @@ jobs:
             python:3.14-slim \
             bash -c '
               set -e
+              echo "Emulated system:"
               uname -a
               uname -m
               pip install --only-binary numpy "numpy>=2.5.5"
