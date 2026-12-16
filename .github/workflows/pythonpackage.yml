@@ -24,6 +24,8 @@ jobs:
           platforms: arm64
       - name: Run test on aarch64 under QEMU
         run: |
+          uname -a
+          uname -m
           docker run --rm --platform linux/arm64 \
             -v "${{ github.workspace }}:/work" \
             -w /work \
