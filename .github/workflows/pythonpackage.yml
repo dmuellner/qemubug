@@ -1,0 +1,35 @@
+name: Test
+
+on:
+  push:
+
+jobs:
+  test-native:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run test on aarch64 natively
+        run: |
+          uname -m
+          pip install --only-binary numpy "numpy>=2.5.5"
+          python test_matmul.py
+  test-qemu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
+        with:
+          platforms: arm64
+      - name: Run test on aarch64 under QEMU
+        run: |
+          docker run --rm --platform linux/arm64 \
+            -v "${{ github.workspace }}:/work" \
+            -w /work \
+            python:3.14-slim \
+            bash -c '
+              set -e
+              uname -m
+              pip install --only-binary numpy "numpy>=2.5.5"
+              python test_matmul.py
+            '
