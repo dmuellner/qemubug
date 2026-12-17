@@ -23,6 +23,7 @@ jobs:
         uses: docker/setup-qemu-action@v4
         with:
           platforms: arm64
+          image: tonistiigi/binfmt:master
       - name: Run test on aarch64 under QEMU
         run: |
           echo "Host system:"
