@@ -23,19 +23,6 @@ jobs:
         uses: docker/setup-qemu-action@v4
         with:
           platforms: arm64
-      - name: Check QEMU / binfmt version
-        run: docker run --privileged --rm tonistiigi/binfmt --version
-      - name: Inspect registered QEMU binfmt handlers
-        run: |
-          echo "=== Active binfmt handlers ==="
-          ls -la /proc/sys/fs/binfmt_misc/
-
-          for handler in /proc/sys/fs/binfmt_misc/qemu-*; do
-            if [ -f "$handler" ]; then
-              echo "--- $handler ---"
-              cat "$handler"
-            fi
-          done
       - name: Run test on aarch64 under QEMU
         run: |
           echo "Host system:"
